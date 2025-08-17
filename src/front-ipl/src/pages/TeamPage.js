@@ -9,13 +9,12 @@ export const TeamPage = () => {
   const [team, setTeam] = useState({ matches: [] });
   const { teamName } = useParams();
   useEffect(() => {
-    const fetchMatches = async () => {
-      const response = await fetch(`http://localhost:8081/team/${teamName}`);
+     const fetchTeam = async () => {
+      const response = await fetch(`${process.env.REACT_APP_API_ROOT_URL}/team/${teamName}`);
       const data = await response.json();
-      console.log(data);
       setTeam(data);
     };
-    fetchMatches();
+    fetchTeam();
   }, [teamName]);
 
   if (!team || !team.teamName) {
