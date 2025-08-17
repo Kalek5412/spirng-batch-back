@@ -1,6 +1,5 @@
 package com.kalek.IPL.data;
 
-import lombok.Data;
 
 public class MatchInput {
     private String id;
